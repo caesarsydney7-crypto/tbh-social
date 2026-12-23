@@ -5,12 +5,7 @@ import { Home, Compass, Gamepad2, MessageCircle, UserRound, Plus, Search, Bell, 
 
 type Tab = "home" | "explore" | "games" | "inbox" | "profile";
 type Confession = { id:number; text:string; topic:string; time:string; likes:number; comments:number; liked:boolean; };
-const initialPosts: Confession[] = [
- {id:1,text:"I act like I don't care, but I still check if they viewed my story.",topic:"CRUSHES",time:"2 min ago",likes:284,comments:32,liked:false},
- {id:2,text:"Sometimes I miss the old version of myself. The one who laughed without overthinking everything.",topic:"REAL TALK",time:"18 min ago",likes:196,comments:21,liked:false},
- {id:3,text:"What's one thing you've never told your best friend? Mine is that they're the reason I kept going last year.",topic:"FRIENDSHIP",time:"41 min ago",likes:153,comments:18,liked:false},
- {id:4,text:"I have a whole conversation with people in my head and then get surprised when they don't know what I'm talking about 😭",topic:"FUNNY",time:"1 hr ago",likes:119,comments:14,liked:false}
-];
+const initialPosts: Confession[] = [];
 const games = [
  {name:"Truth or Dare",desc:"No backing out. Pick your fate.",emoji:"🎯",color:"pink",tag:"CLASSIC"},
  {name:"Would You Rather",desc:"Two choices. One impossible decision.",emoji:"⚡",color:"purple",tag:"QUICK"},
@@ -27,12 +22,6 @@ const prompts: Record<string,string[]> = {
  "Most Likely To":["Who is most likely to become famous?","Who is most likely to reply after three business days?","Who is most likely to fall in love first?"],
  "Who Knows Me Best":["What's my biggest fear?","What's my dream destination?","What's my most-used phrase?"]
 };
-const sampleMessages = [
- {id:1,from:"Anonymous",text:"You have the kind of energy that makes people feel comfortable. Don't change that.",time:"Today · 2:14 PM"},
- {id:2,from:"Anonymous",text:"I wanted to tell you I like you but I am too scared 😭",time:"Today · 11:08 AM"},
- {id:3,from:"Anonymous",text:"What's one thing you wish people understood about you?",time:"Yesterday"}
-];
-
 export default function Page() {
  const [tab,setTab] = useState<Tab>("home");
  const [posts,setPosts] = useState(initialPosts);
