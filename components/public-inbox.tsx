@@ -61,9 +61,9 @@ export default function PublicInboxPage() {
     <main className="app-shell" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}>
       <section className="modal-card" style={{ width: "min(100%, 520px)", position: "relative" }}>
         <span className="pill"><Sparkles size={13}/> ANONYMOUS INBOX</span>
-        <h2 style={{ marginTop: 22 }}>Send a little honesty.</h2>
-        <p className="modal-sub">You're sending an anonymous message to <b>@{username}</b>. No account needed.</p>
-        {loading ? <div className="empty-state">Opening their inbox…</div> : error && !shareSlug ? <div className="empty-state">{error}</div> : sent ? (
+        <h2 style={{ marginTop: 22 }}>{!loading && error && !shareSlug ? "This link is no longer active." : "Send a little honesty."}</h2>
+        {!(!loading && error && !shareSlug) && <p className="modal-sub">You're sending an anonymous message to <b>@{username}</b>. No account needed.</p>}
+        {loading ? <div className="empty-state">Opening their inbox…</div> : error && !shareSlug ? <div className="empty-state">{error}<p style={{marginTop:12}}>This profile has been cleared. Create a new account to get a fresh tbh🙌 link.</p><a className="primary-btn full" href="/" style={{display:"flex",justifyContent:"center",marginTop:16}}>Go to tbh🙌</a></div> : sent ? (
           <div className="empty-state" style={{ padding: 28 }}>
             <CheckCircle2 size={34} />
             <h3>Message sent!</h3>
