@@ -26,7 +26,7 @@ export default function PublicInboxPage() {
         .maybeSingle();
       if (!active) return;
       if (lookupError || !data) setError("We couldn't find this tbh🙌 link.");
-      else setShareSlug(data.share_slug);
+      else setShareSlug((data as { share_slug: string }).share_slug);
       setLoading(false);
     };
     void load();
